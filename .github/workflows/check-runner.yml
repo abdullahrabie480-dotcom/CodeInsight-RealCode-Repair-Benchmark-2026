@@ -1,0 +1,35 @@
+name: Check Evaluation Environment
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  environment-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check CPU and RAM
+        run: |
+          echo "===== CPU ====="
+          nproc
+          lscpu | grep -E 'Model name|CPU\(s\)'
+
+          echo "===== RAM ====="
+          free -h
+
+      - name: Check Disk
+        run: |
+          echo "===== DISK ====="
+          df -h /
+
+      - name: Check Docker
+        run: |
+          docker --version
+          docker info
+          docker run --rm hello-world
+
+      - name: Final Report
+        run: |
+          echo "Environment check completed."
